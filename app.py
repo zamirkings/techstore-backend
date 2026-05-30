@@ -318,11 +318,15 @@ def web_salir():
     session.clear()
     return redirect(url_for('web_login'))
 
+# ─────────────────────────────────────────────────────────────
+# INICIALIZAR BASE DE DATOS
+# Se llama aquí para que funcione tanto con gunicorn (Render)
+# como con el servidor de desarrollo local (python app.py)
+# ─────────────────────────────────────────────────────────────
+init_db()
 
 # ─────────────────────────────────────────────────────────────
-# PUNTO DE ARRANQUE
+# PUNTO DE ARRANQUE (solo desarrollo local)
 # ─────────────────────────────────────────────────────────────
-
 if __name__ == '__main__':
-    init_db()
     app.run(debug=True, host='0.0.0.0', port=5000)
