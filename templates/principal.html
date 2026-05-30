@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore — Panel Principal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-brand">
+      <span class="topbar-mark">TS</span>
+      <span class="topbar-name">TechStore S.A.C.</span>
+    </div>
+    <div class="topbar-links">
+      <a href="/productos-web" class="topbar-link">Productos</a>
+      <span class="topbar-user">{{ username }}</span>
+      <a href="/salir" class="btn-logout">Salir</a>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <header class="page-header">
+      <div>
+        <p class="page-sup">Panel principal</p>
+        <h1 class="page-title">Bienvenido, {{ username }}</h1>
+      </div>
+    </header>
+
+    <div class="dash-grid">
+      <a href="/productos-web" class="dash-card">
+        <div class="dash-card-icon">📦</div>
+        <div class="dash-card-body">
+          <h3>Gestión de Productos</h3>
+          <p>Registrar, listar y eliminar artículos del catálogo</p>
+        </div>
+        <span class="dash-card-arrow">&rarr;</span>
+      </a>
+
+      <div class="dash-card dash-card--stat">
+        <div class="dash-card-icon">🔗</div>
+        <div class="dash-card-body">
+          <h3>API REST activa</h3>
+          <p>Endpoints disponibles en <code>:5000/api/</code></p>
+        </div>
+      </div>
+
+      <div class="dash-card dash-card--stat">
+        <div class="dash-card-icon">📱</div>
+        <div class="dash-card-body">
+          <h3>Flutter conectado</h3>
+          <p>Emulador usa <code>10.0.2.2:5000</code></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="endpoints-section">
+      <h2 class="section-title">Endpoints REST disponibles</h2>
+      <table class="ep-table">
+        <thead>
+          <tr>
+            <th>Método</th><th>Ruta</th><th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="method post">POST</td><td><code>/api/login</code></td><td>Autenticación de usuario</td></tr>
+          <tr><td class="method get">GET</td><td><code>/api/productos</code></td><td>Listar todos los productos</td></tr>
+          <tr><td class="method get">GET</td><td><code>/api/productos/buscar?q=</code></td><td>Buscar por código, nombre o categoría</td></tr>
+          <tr><td class="method post">POST</td><td><code>/api/productos</code></td><td>Registrar nuevo producto</td></tr>
+          <tr><td class="method put">PUT</td><td><code>/api/productos/&lt;id&gt;</code></td><td>Actualizar producto existente</td></tr>
+          <tr><td class="method del">DELETE</td><td><code>/api/productos/&lt;id&gt;</code></td><td>Eliminar producto</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
